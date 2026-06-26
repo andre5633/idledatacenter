@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+.env
+smoke_test.py
+ssv_test.py

@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://cqf8i8sjvduo8"]
+
+[ext_resource type="Script" path="res://jogo.gd" id="1_jogo00"]
+[ext_resource type="Script" path="res://sala_visual.gd" id="2_sala00"]
+
+[sub_resource type="StyleBoxFlat" id="SBF_topo"]
+bg_color = Color(0.09, 0.11, 0.17, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="SBF_visual"]
+bg_color = Color(0.05, 0.07, 0.11, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="SBF_abas"]
+bg_color = Color(0.07, 0.09, 0.14, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="SBF_conteudo"]
+bg_color = Color(0.06, 0.08, 0.12, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+[node name="main" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jogo00")
+
+[node name="Fundo" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.07, 0.10, 1)
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="BarraTopo" type="PanelContainer" parent="Layout"]
+theme_override_styles/panel = SubResource("SBF_topo")
+
+[node name="VBoxBarraTopo" type="VBoxContainer" parent="Layout/BarraTopo"]
+theme_override_constants/separation = 6
+
+[node name="HBoxTopo" type="HBoxContainer" parent="Layout/BarraTopo/VBoxBarraTopo"]
+theme_override_constants/separation = 8
+
+[node name="VBoxDados" type="VBoxContainer" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxTopo"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="LabelDados" type="Label" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxTopo/VBoxDados"]
+text = "Dados: 0"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.18, 0.95, 0.45, 1)
+
+[node name="LabelDPS" type="Label" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxTopo/VBoxDados"]
+text = "DPS: 0/s"
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.5, 0.75, 1.0, 1)
+
+[node name="VBoxTF" type="VBoxContainer" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxTopo"]
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="LabelTF" type="Label" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxTopo/VBoxTF"]
+text = "TF: 0  (+0%)"
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1.0, 0.82, 0.2, 1)
+
+[node name="BotaoPrestigiar" type="Button" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxTopo/VBoxTF"]
+text = "PRESTIGIAR"
+theme_override_font_sizes/font_size = 11
+disabled = true
+
+[node name="HBoxBotoes" type="HBoxContainer" parent="Layout/BarraTopo/VBoxBarraTopo"]
+theme_override_constants/separation = 6
+
+[node name="LabelComprar" type="Label" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxBotoes"]
+text = "Comprar:"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.65, 0.75, 1)
+
+[node name="BotaoX1" type="Button" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxBotoes"]
+text = "x1"
+toggle_mode = true
+button_pressed = true
+theme_override_font_sizes/font_size = 12
+
+[node name="BotaoX10" type="Button" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxBotoes"]
+text = "x10"
+toggle_mode = true
+theme_override_font_sizes/font_size = 12
+
+[node name="BotaoX100" type="Button" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxBotoes"]
+text = "x100"
+toggle_mode = true
+theme_override_font_sizes/font_size = 12
+
+[node name="LabelClique" type="Label" parent="Layout/BarraTopo/VBoxBarraTopo/HBoxBotoes"]
+size_flags_horizontal = 3
+text = "+1/clique"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.55, 0.9, 0.55, 1)
+
+[node name="AreaVisual" type="PanelContainer" parent="Layout"]
+custom_minimum_size = Vector2(0, 160)
+theme_override_styles/panel = SubResource("SBF_visual")
+
+[node name="SalaVisual" type="Control" parent="Layout/AreaVisual"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_sala00")
+
+[node name="BotaoGerar" type="Button" parent="Layout"]
+custom_minimum_size = Vector2(0, 80)
+text = "PROCESSAR DADOS"
+theme_override_font_sizes/font_size = 20
+
+[node name="BarraAbas" type="PanelContainer" parent="Layout"]
+theme_override_styles/panel = SubResource("SBF_abas")
+
+[node name="HBoxAbas" type="HBoxContainer" parent="Layout/BarraAbas"]
+anchor_right = 1.0
+theme_override_constants/separation = 3
+
+[node name="AbaEquip" type="Button" parent="Layout/BarraAbas/HBoxAbas"]
+size_flags_horizontal = 3
+text = "Equip."
+toggle_mode = true
+button_pressed = true
+theme_override_font_sizes/font_size = 11
+
+[node name="AbaMelh" type="Button" parent="Layout/BarraAbas/HBoxAbas"]
+size_flags_horizontal = 3
+text = "Melhor."
+toggle_mode = true
+theme_override_font_sizes/font_size = 11
+
+[node name="AbaConq" type="Button" parent="Layout/BarraAbas/HBoxAbas"]
+size_flags_horizontal = 3
+text = "Conq."
+toggle_mode = true
+theme_override_font_sizes/font_size = 11
+
+[node name="AbaPrest" type="Button" parent="Layout/BarraAbas/HBoxAbas"]
+size_flags_horizontal = 3
+text = "Prest."
+toggle_mode = true
+theme_override_font_sizes/font_size = 11
+
+[node name="AbaCart" type="Button" parent="Layout/BarraAbas/HBoxAbas"]
+size_flags_horizontal = 3
+text = "Carteira"
+toggle_mode = true
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.18, 0.95, 0.45, 1)
+
+[node name="PainelConteudo" type="PanelContainer" parent="Layout"]
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("SBF_conteudo")
+
+[node name="ScrollConteudo" type="ScrollContainer" parent="Layout/PainelConteudo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="ContainerConteudo" type="VBoxContainer" parent="Layout/PainelConteudo/ScrollConteudo"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="PopupOffline" type="AcceptDialog" parent="."]
+title = "Bem-vindo de volta!"
+size = Vector2i(320, 130)
+
+[node name="PopupConquista" type="AcceptDialog" parent="."]
+title = "Conquista Desbloqueada!"
+size = Vector2i(320, 130)

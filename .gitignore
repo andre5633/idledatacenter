@@ -1,0 +1,22 @@
+# ─── Godot 4+ ────────────────────────────────────────────────
+.godot/
+/android/
+export_presets.cfg
+
+# ─── Python / Backend ────────────────────────────────────────
+**/.venv/
+**/__pycache__/
+*.pyc
+*.db
+*.sqlite3
+
+# ─── Segredos (NUNCA versionar) ──────────────────────────────
+.env
+**/.env
+!**/.env.example
+!**/.env.prod.example
+
+# ─── SO / Editores ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp

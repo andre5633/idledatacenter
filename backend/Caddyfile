@@ -1,0 +1,6 @@
+# Caddy faz HTTPS automatico (Let's Encrypt) para este hostname.
+# sslip.io resolve 72-60-49-63.sslip.io -> 72.60.49.63 (sem precisar comprar dominio).
+# Quando tiver dominio proprio, troque a linha abaixo por: seudominio.com.br
+72-60-49-63.sslip.io {
+	reverse_proxy api:8000
+}
